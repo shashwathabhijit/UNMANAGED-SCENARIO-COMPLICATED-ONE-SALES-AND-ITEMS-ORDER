@@ -1,0 +1,75 @@
+unmanaged implementation in class zbp_cit_hiy_22cs157 unique;
+strict (2);
+with draft;
+
+define behavior for ZCIT_HIY_22CS157 alias SalesOrderHdr
+implementation in class zbp_h_22cs157 unique
+draft table zcit_dh_22cs157
+lock master total etag LocalLastChangedAt
+authorization master (instance)
+etag master LocalLastChangedAt
+{
+  create (authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  draft action Activate optimized;
+  draft action Discard;
+
+  field (mandatory: create) SalesDocument;
+  field (readonly: update) SalesDocument;
+  field (readonly) LocalLastChangedAt;
+
+  association _salesitem { create; with draft; }
+
+  mapping for ZCIT_H_22CS157
+  {
+    SalesDocument = salesdocument;
+    SalesDocumentType = salesdocumenttype;
+    OrderReason = orderreason;
+    SalesOrganization = salesorganization;
+    DistributionChannel = distributionchannel;
+    Division = division;
+    SalesOffice = salesoffice;
+    SalesGroup = salesgroup;
+    NetPrice = netprice;
+    Currency = currency;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}
+
+define behavior for ZCIT_IIX_22CS157 alias SalesOrderItm
+implementation in class zbp_i_22cs157 unique
+draft table zcit_di_22cs157
+lock dependent by _salesHeader
+authorization dependent by _salesHeader
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field (readonly: update, mandatory: create) SalesItemnumber;
+  field (readonly) SalesDocument;
+
+  association _salesHeader { with draft; }
+
+  mapping for ZCIT_I_22CS157
+  {
+    SalesDocument = salesdocument;
+    SalesItemnumber = salesitemnumber;
+    Material = material;
+    Plant = plant;
+    Quantity = quantity;
+    Quantityunits = quantityunits;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'SERVICE DEFINITION FOR THE UNMANAGED'
+define service ZUI_HCA_22CS157 {
+  expose ZCIT_HCA_22CS157;
+  expose ZCIT_ICA_22CS157;
+}
